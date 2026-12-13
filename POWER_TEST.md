@@ -1,3 +1,5 @@
+> Legacy ESP32-S3 reference only. For current nodes see [HC33 V2](docs/hc33/README.md).
+
 # External USB power workflow — firmware 0.5.0
 
 0.8.0 receive-first update: use the current test in

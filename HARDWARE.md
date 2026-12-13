@@ -1,3 +1,5 @@
+> Legacy ESP32-S3 reference only. For current nodes see [HC33 V2](docs/hc33/README.md).
+
 # Hardware
 
 ## Initial bench setup

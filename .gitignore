@@ -5,3 +5,8 @@ sdkconfig.*
 managed_components/
 logs/
 __pycache__/
+/nodes/StoneLink/config.h
+/vendor/ESP_HaLow/
+/docs/hc33/downloads/
+/.vscode/c_cpp_properties.json
+/.vscode/launch.json

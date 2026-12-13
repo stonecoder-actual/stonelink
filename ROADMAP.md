@@ -1,6 +1,10 @@
 # Roadmap
 
-## Current: firmware 0.7.0
+## HC33 V2 single-board migration
+
+Validate the [HaLow node](docs/hc33/README.md) on real hardware. Confirm native USB routing, camera isolation, VBUS switching and SD compatibility before porting receive-first ingestion. Retest archive recovery, queue semantics and offline collection before deployment.
+
+## Legacy firmware 0.7.0
 
 Camera-independent timestamp/type groups and relative-size filename flags now
 supersede model-specific folder/sequence grouping. Lone files stay SD; a uniquely

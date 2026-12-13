@@ -1,3 +1,5 @@
+> Legacy ESP32-S3 reference only. For current nodes see [HC33 V2](docs/hc33/README.md).
+
 # Camera-independent filename tracking — firmware 0.8.0
 
 This supersedes 0.6.0's original/folder-based variant naming and JSON media
