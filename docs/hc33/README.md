@@ -67,7 +67,7 @@ python -c "import base64,secrets; p=secrets.token_urlsafe(24); print('Password',
 Put the printed SL_BASIC value in the corresponding quoted macro **before**
 building with `pio run -e hc33_v2`. In VS Code, rebuild the PlatformIO IntelliSense index to regenerate machine-local settings. The file and firmware contain recoverable secrets. Keep both private.
 Check the verbose link command for `bcf_HC01_V2_L` and the 8 MB partition
-layout before uploading. Neither firmware build has been verified on hardware.
+layout before uploading. The Heltec firmware has not been verified on hardware.
 Do not erase factory data. Use the vendor IDE if the experimental PlatformIO
 package integration fails.
 
@@ -97,6 +97,9 @@ conflicts and preserves the card. Plain filenames have no source digest.
 Downloads do not change legacy HD queue records.
 
 ## Validation
+
+See [current verification commands and limits](../TESTING.md). Historical
+collector tests are isolated under `archive/usb-collector` and are not Heltec tests.
 
 Run from the repository root:
 

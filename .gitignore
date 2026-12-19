@@ -8,5 +8,10 @@ __pycache__/
 /nodes/StoneLink/config.h
 /vendor/ESP_HaLow/
 /docs/hc33/downloads/
+/archive/usb-collector/.pio/
+/archive/usb-collector/logs/
+/archive/usb-collector/sdkconfig
+/archive/usb-collector/sdkconfig.*
+!/archive/usb-collector/sdkconfig.defaults
 /.vscode/c_cpp_properties.json
 /.vscode/launch.json

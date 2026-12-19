@@ -1,4 +1,4 @@
-# StoneLink · HT-HC33 V2
+# StoneLink
 
 Each node is one Heltec HT-HC33 V2 with its own microSD card. Wi-Fi HaLow
 (802.11ah) is the only network transport. Nodes join an existing HaLow access
@@ -16,7 +16,24 @@ official hardware documents, source URLs and integrity records.
 [Research findings and unresolved hardware questions](docs/hc33/REFERENCE_REVIEW.md)
 track revision differences, BCF choices, pin conflicts and flash-size discrepancies.
 
-The [previous USB collector](LEGACY_COLLECTOR.md), its ESP-IDF sources in
-`src/`, and `platformio.legacy.ini` are retained for porting and regression tests.
-Never flash that 16 MB image on the HC33 V2. Its power, USB, archive and soak
-instructions apply only to the retired board.
+The **Heltec HT-HC33 V2 is the only supported board**. All current wireless
+traffic uses HaLow. Bluetooth may be considered later; LoRa and ordinary Wi-Fi
+transport are outside the project direction. `main` is the canonical branch.
+
+## Project map
+
+| Location | Purpose |
+| --- | --- |
+| `nodes/StoneLink/` | Active sketch, media paths, board pins and configuration template |
+| `platformio.ini` | Sole supported environment: `hc33_v2` |
+| `tools/halow_sync.py` | Computer-side media pulls (Python 3.11+) |
+| `tests/` | Active media server and sync tests |
+| `docs/` | Current guides and reviewed vendor wiki snapshot |
+| `references/` | Original hardware documents and integrity records |
+| `archive/` | Historical collector porting material, excluded from active build/tests |
+
+Start with the [current roadmap](ROADMAP.md), [architecture](docs/ARCHITECTURE.md)
+and [verification guide](docs/TESTING.md). The
+[cleanup record](docs/REPOSITORY_CLEANUP.md) explains what was retained from old main.
+Historical collector instructions are in the [archive](archive/README.md);
+their pins, commands, flash layouts and test results do not apply to Heltec.
