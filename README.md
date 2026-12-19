@@ -11,6 +11,11 @@ Heltec framework, credentials and SD layout. Use an isolated, trusted network.
 The node serves existing JPEG and MP4 files read-only. It does not yet collect
 new files from SPYPOINT USB or capture from the onboard camera.
 
+[Heltec reference library](references/README.md) contains the supplied datasheet,
+official hardware documents, source URLs and integrity records.
+[Research findings and unresolved hardware questions](docs/hc33/REFERENCE_REVIEW.md)
+track revision differences, BCF choices, pin conflicts and flash-size discrepancies.
+
 The [previous USB collector](LEGACY_COLLECTOR.md), its ESP-IDF sources in
 `src/`, and `platformio.legacy.ini` are retained for porting and regression tests.
 Never flash that 16 MB image on the HC33 V2. Its power, USB, archive and soak

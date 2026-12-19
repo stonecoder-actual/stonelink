@@ -1,5 +1,10 @@
 # HT-HC33 V2 node reference
 
+See the [reference library](../../references/README.md) for local hardware
+documents and byte identities, and the [2026-12-19 research review](REFERENCE_REVIEW.md)
+for SDK findings, BCF formats and unresolved revision differences. The SDK's
+8 MB flash configuration is not a verified physical flash-capacity measurement.
+
 ## Official sources and revision boundaries
 
 * [Heltec product page](https://heltec.org/project/ht-hc33/) and
@@ -9,11 +14,12 @@
   [Heltec's GPLv3 license](heltec/COPYING). The text is Docusaurus source.
   The quick start mixes HC32 and HC33 references. Its installation photo
   actually shows an HC32. Do not infer V2 wiring from it.
-* [Datasheet Rev 1.0.0](https://resource.heltec.cn/download/HT-HC33/Datasheet/HT-HC33_Datasheet_Rev.1.0.0.pdf)
-  and [schematic V1.0.0](https://resource.heltec.cn/download/HT-HC33/Schematic_diagram/HT-HC33_Schematic_V1.0.0.PDF)
-  are the wiki's general HC33 links. The download proxy returned 403.
-  Run `python tools/fetch_hc33_docs.py` to cache validated PDFs and print SHA-256
-  values when accessible. Neither link establishes V2 board routing.
+* [Local datasheet Rev 1.0.0](../../references/HT-HC33_Datasheet_Rev.1.0.0.pdf)
+  and [local schematic V1.0.0](../../references/heltec/HT-HC33_Schematic_V1.0.0.PDF)
+  are available with the [pin map and camera sheets](../../references/README.md).
+  The official schematic directory is `Schematic_Diagram` (case-sensitive).
+  Earlier proxy failures are superseded by successful retrieval on 2026-12-19.
+  Neither general HC33 document establishes V2 board routing.
 * [V2 3.3 V BCF](https://resource.heltec.cn/download/HT-HC01_V2/BCF/driver_1_15_3/3.3V)
   and [V2 5 V BCF](https://resource.heltec.cn/download/HT-HC01_V2/BCF/driver_1_15_3/5V)
   are separate vendor board configuration directories. Keep the V2 SDK default
@@ -113,7 +119,10 @@ USB PHY fixes D− to GPIO19 and D+ to GPIO20. Verify both are accessible and
 isolate the camera PWDN connection before using USB. Leave the camera disconnected
 during bring-up. GPIO1 is a candidate for active-high switch enable because the
 SDK's HaLow, camera and SD assignments leave it unused. Confirm it is exposed
-and free on the V2 PCB. The sketch leaves these pins untouched.
+and free on the V2 PCB. The general datasheet calls GPIO1 ADC_IN; review the
+battery detection circuit and confirm it is safe before assigning an output.
+GPIO19 also has LED/RGB references in the vendor sources. The sketch leaves
+these pins untouched.
 
 A USB bus reset leaves VBUS energized. For unattended recovery reserve a
 3.3 V logic-compatible high-side 5 V USB load switch with reverse-current

@@ -9,6 +9,8 @@ import urllib.request
 root = Path(__file__).resolve().parents[1] / "docs/hc33"
 overview = (root / "heltec/ht-hc33.md").read_text(encoding="utf-8")
 urls = sorted(set(re.findall(r"https://resource\.heltec\.cn/download/HT-HC33/[^)]+\.[pP][dD][fF]", overview)))
+# The retained wiki snapshot used a stale directory capitalization.
+urls = [url.replace('/Schematic_diagram/', '/Schematic_Diagram/') for url in urls]
 if len(urls) != 2:
     sys.exit("Review Heltec overview for changed PDF links")
 cache = root / "downloads"

@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-19",
+  "sdk_commit": "a4b05cecba9dd213b7e291914a030614b03e52ba",
+  "artifacts": [
+    {
+      "path": "references/HT-HC33_Datasheet_Rev.1.0.0.pdf",
+      "url": "https://resource.heltec.cn/download/HT-HC33/Datasheet/HT-HC33_Datasheet_Rev.1.0.0.pdf",
+      "bytes": 1735761,
+      "sha256": "d18964b6af9aebe29ce6ff17fb5f823d92171847a4e91c15076137cbefb04651",
+      "status": "user-supplied; unchanged; Rev 1.0, general HC33"
+    },
+    {
+      "path": "references/heltec/HT-HC33_Schematic_V1.0.0.PDF",
+      "url": "https://resource.heltec.cn/download/HT-HC33/Schematic_Diagram/HT-HC33_Schematic_V1.0.0.PDF",
+      "bytes": 234908,
+      "sha256": "f0c5c45c0b3c1ebff02d6633d5902a32a0a609902c39c3b3e0eef307b8b4b2cc",
+      "status": "downloaded unchanged; general HC33, V2 applicability unconfirmed"
+    },
+    {
+      "path": "references/heltec/hc33_pinmap.jpg",
+      "url": "https://resource.heltec.cn/download/HT-HC33/Pin_Map/hc33_pinmap.jpg",
+      "bytes": 1037275,
+      "sha256": "c7665352024339e42dc15691d2275a2e34703f17957c4a5534001907f605bda6",
+      "status": "downloaded unchanged; general HC33, V2 applicability unconfirmed"
+    },
+    {
+      "path": "references/heltec/OV3660-21MM-65.pdf",
+      "url": "https://resource.heltec.cn/download/HT-HC33/Camera_Datasheet/OV3660-21MM-65.pdf",
+      "bytes": 643483,
+      "sha256": "ed239bae08401708d286cc6d85522e86840aaaf25c785808ea683b9b0adaf9b5",
+      "status": "downloaded unchanged; general HC33, V2 applicability unconfirmed"
+    },
+    {
+      "path": "references/heltec/OV3660-21MM-M7120.pdf",
+      "url": "https://resource.heltec.cn/download/HT-HC33/Camera_Datasheet/OV3660-21MM-M7120.pdf",
+      "bytes": 624529,
+      "sha256": "01cda42e2da0fa42629424afc342a3d016db647e1b41f1d1f85d7a212a72dc70",
+      "status": "downloaded unchanged; general HC33, V2 applicability unconfirmed"
+    },
+    {
+      "name": "InstallGuide/debian_ubuntu.md",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/InstallGuide/debian_ubuntu.md",
+      "bytes": 1179,
+      "sha256": "f89ea60e2a5848d1077f6dc241348f707778121ac18d7324556f112c08261ea4",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "InstallGuide/fedora.md",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/InstallGuide/fedora.md",
+      "bytes": 709,
+      "sha256": "fdbf77cc117091df246c38aff3f588d3ba5dc0a841586da0ba59d9a9aa64da0c",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "InstallGuide/mac.md",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/InstallGuide/mac.md",
+      "bytes": 1291,
+      "sha256": "240bf509be175c181fec37809cb386a5ea722d4831961426e7782fdb997bed09",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "InstallGuide/opensuse.md",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/InstallGuide/opensuse.md",
+      "bytes": 786,
+      "sha256": "3a7ff8f76487684d33b5c477771b5b2cb0d8a1fc156ddcc16e1461b174670328",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "InstallGuide/windows.md",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/InstallGuide/windows.md",
+      "bytes": 2031,
+      "sha256": "da376205aa14a5ddbce16987cc0355ecd6f056db4d78f999e44acaf0f8c69041",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "boards.txt",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/boards.txt",
+      "bytes": 22944,
+      "sha256": "ec0d4f98cc1bc6024dcaaaab4cffe154bdca445ebcd2f44ce8cce6d864dffbfc",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "libraries/wifi-halow/examples/HaLowMesh/REGION_BW_CHANNEL_REF.h",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/libraries/wifi-halow/examples/HaLowMesh/REGION_BW_CHANNEL_REF.h",
+      "bytes": 10024,
+      "sha256": "b5bb4e9fe633eb657aef29d36114495bea67cc5fa1980a7b483cfb286aed7124",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "libraries/wifi-halow/examples/HalowAP/REGION_BW_CHANNEL_REF.h",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/libraries/wifi-halow/examples/HalowAP/REGION_BW_CHANNEL_REF.h",
+      "bytes": 10024,
+      "sha256": "b5bb4e9fe633eb657aef29d36114495bea67cc5fa1980a7b483cfb286aed7124",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "libraries/wifi-halow/examples/NAPT_WiFi_to_HalowAP/REGION_BW_CHANNEL_REF.h",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/libraries/wifi-halow/examples/NAPT_WiFi_to_HalowAP/REGION_BW_CHANNEL_REF.h",
+      "bytes": 2239,
+      "sha256": "35970a65d978cd875f8e2672abe21f9ac40ea28572ac4e80f80878ddb173c629",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "libraries/wifi-halow/examples/iperf/REGION_BW_CHANNEL_REF.h",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/libraries/wifi-halow/examples/iperf/REGION_BW_CHANNEL_REF.h",
+      "bytes": 10024,
+      "sha256": "b5bb4e9fe633eb657aef29d36114495bea67cc5fa1980a7b483cfb286aed7124",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "libraries/wifi-halow/examples/iperf_cmd/REGION_BW_CHANNEL_REF.h",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/libraries/wifi-halow/examples/iperf_cmd/REGION_BW_CHANNEL_REF.h",
+      "bytes": 10024,
+      "sha256": "b5bb4e9fe633eb657aef29d36114495bea67cc5fa1980a7b483cfb286aed7124",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "libraries/wifi-halow/src/HaLow.h",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/libraries/wifi-halow/src/HaLow.h",
+      "bytes": 5528,
+      "sha256": "080e832595e7f4ec39625fc4ff7306cbdbb10d5d201503eff9435943b246f194",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "platform.txt",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/platform.txt",
+      "bytes": 21884,
+      "sha256": "ee80a2e791d24fbb5e44ae93df2d39151eae35f8cd6158f159650c7f93dd6d12",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "variants/HT-HC33/pins_arduino.h",
+      "url": "https://raw.githubusercontent.com/HelTecAutomation/ESP_HaLow/a4b05cecba9dd213b7e291914a030614b03e52ba/variants/HT-HC33/pins_arduino.h",
+      "bytes": 2927,
+      "sha256": "cbc44f5c639030785e55b4962d89d57d92306117930de4423b42de199d3377b1",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "bcf_3V3.bin",
+      "url": "https://resource.heltec.cn/download/HT-HC01_V2/BCF/driver_1_15_3/3.3V/bcf_HC01_V2_3V3.bin",
+      "bytes": 1170,
+      "sha256": "a6b794715f83a5ed8cf2b65495c533d5425db6eda7153675466fa9a7c35800bc",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "bcf_3V3.mbin",
+      "url": "https://resource.heltec.cn/download/HT-HC01_V2/BCF/driver_1_15_3/3.3V/bcf_HC01_V2_3V3.mbin",
+      "bytes": 376,
+      "sha256": "facb4831ea3752817736027efc646a8d180f0256d8539acb2a064e0c15fae597",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "bcf_5V.bin",
+      "url": "https://resource.heltec.cn/download/HT-HC01_V2/BCF/driver_1_15_3/5V/bcf_HC01_V2_5V.bin",
+      "bytes": 1170,
+      "sha256": "5744fa288d79cd2a8ad8e146bec9aff8d06a6f87c160a0a44358ceb6cd53ba9f",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "bcf_5V.mbin",
+      "url": "https://resource.heltec.cn/download/HT-HC01_V2/BCF/driver_1_15_3/5V/bcf_HC01_V2_5V.mbin",
+      "bytes": 376,
+      "sha256": "0d7eba9610bd5145adb5f046e04f7dc5069f4e60e5c5bb5ddad21a22092abdbc",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "hc33_bcf.bin",
+      "url": "https://resource.heltec.cn/download/HT-HC33/HC33_BCF/hc33_bcf.bin",
+      "bytes": 1150,
+      "sha256": "57c50cb2c1d51187667677b392684285c616ddbf3fe262c3aeece342f446773e",
+      "status": "remote-only; downloaded to ignored scratch for review; not installed"
+    },
+    {
+      "name": "bcf_HC01.bin",
+      "url": "https://resource.heltec.cn/download/HT-HC01/BCF/driver_1_15_3/bcf_HC01.bin",
+      "bytes": 1150,
+      "sha256": "57c50cb2c1d51187667677b392684285c616ddbf3fe262c3aeece342f446773e",
+      "status": "remote-only; inspected; not installed"
+    }
+  ]
+}
