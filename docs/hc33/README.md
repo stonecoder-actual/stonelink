@@ -1,5 +1,8 @@
 # HT-HC33 V2 node reference
 
+See [first bench session](BENCH_LOG.md) for the verified build, USB driver and
+physical flash identification. SD and HaLow operation still require live tests.
+
 This is the existing station-only prototype's bench guide. The product target
 is [camera/repeater/home roles](../PRODUCT.md), with a HaLow mesh and ordinary
 Wi-Fi user access at home. Those roles and source cleanup are not implemented yet.
@@ -56,8 +59,11 @@ PlatformIO build uses the same sketch, vendor core and SDK. From the repo root:
 git clone https://github.com/HelTecAutomation/ESP_HaLow.git vendor/ESP_HaLow
 git -C vendor/ESP_HaLow checkout a4b05cecba9dd213b7e291914a030614b03e52ba
 git -C vendor/ESP_HaLow submodule update --init --recursive
-(cd vendor/ESP_HaLow/tools && python get.py)
 ```
+
+PlatformIO installs the compiler/tools when first building. The pinned SDK already
+contains its matching precompiled libraries; the vendor `tools/get.py` downloader
+is for the manual Arduino IDE toolchain and is not needed for this PlatformIO path.
 
 Copy `nodes/StoneLink/config.example.h` to ignored sibling `config.h`.
 Set the lawful local region, HaLow AP SSID and SAE password. Generate separate
@@ -71,7 +77,8 @@ python -c "import base64,secrets; p=secrets.token_urlsafe(24); print('Password',
 Put the printed SL_BASIC value in the corresponding quoted macro **before**
 building with `pio run -e hc33_v2`. In VS Code, rebuild the PlatformIO IntelliSense index to regenerate machine-local settings. The file and firmware contain recoverable secrets. Keep both private.
 Check the verbose link command for `bcf_HC01_V2_L` and the 8 MB partition
-layout before uploading. The Heltec firmware has not been verified on hardware.
+layout before uploading. Build, upload, runtime PSRAM and no-card startup are
+verified on the first board; SD and HaLow operation remain unverified (see bench log).
 Do not erase factory data. Use the vendor IDE if the experimental PlatformIO
 package integration fails.
 

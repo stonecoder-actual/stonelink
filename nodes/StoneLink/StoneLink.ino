@@ -3,6 +3,7 @@
 #include <halow_SD.h>
 #ifndef SL_ROOT
 #define SL_ROOT "/sd"
+#define SL_DEVICE_BUILD
 #include "config.h"
 #endif
 #include "media.h"
@@ -84,9 +85,25 @@ static void serve(HalowClient &peer) {
 
 void setup() {
     Serial.begin(115200);
+#ifdef SL_DEVICE_BUILD
+    delay(500);
+    Serial.println("StoneLink HC33 V2 bench node");
+    Serial.printf("Flash detected: %lu bytes; PSRAM: %lu bytes; free PSRAM: %lu bytes\n",
+                  (unsigned long)ESP.getFlashChipSize(),
+                  (unsigned long)ESP.getPsramSize(),
+                  (unsigned long)ESP.getFreePsram());
+    Serial.println("Mounting local SD (format disabled)");
+#endif
     cardBus.begin(hc33::sdClock,hc33::sdMiso,hc33::sdMosi,hc33::sdSelect);
     mounted=SD.begin(hc33::sdSelect,cardBus,4000000,SL_ROOT,8,false);
     if (!mounted) { Serial.println("SD mount failed; service disabled"); return; }
+#ifdef SL_DEVICE_BUILD
+    Serial.printf("SD mounted: card=%llu bytes; total=%llu bytes; used=%llu bytes\n",
+                  (unsigned long long)SD.cardSize(),
+                  (unsigned long long)SD.totalBytes(),
+                  (unsigned long long)SD.usedBytes());
+    Serial.printf("Starting HaLow station; region=%s; waiting for bench AP\n",SL_REGION);
+#endif
     HaLow.init(SL_REGION);
     HaLow.begin(SL_SSID,SL_PASSWORD);
 }

@@ -14,8 +14,9 @@ The [confirmed product requirements](docs/PRODUCT.md) govern this roadmap.
 - Implemented: read-only SD-backed JPEG/MP4 listing and downloads, node access
   credentials, computer pull client with conflict protection and optional
   filename-digest verification, host tests and reviewed hardware references.
-- Not yet established: a verified Heltec firmware build and physical SD/HaLow
-  bench results. Host tests do not substitute for these.
+- Firmware build now passes; read-only chip identification detects 16 MB flash
+  and 8 MB embedded PSRAM on the first board. See the
+  [bench log](docs/hc33/BENCH_LOG.md). Physical SD/HaLow operation remains unverified.
 - Not integrated: USB collection, mesh roles, home Wi-Fi/web gallery, durable
   archive processing, unattended scheduling or verified source cleanup.
 - Onboard-camera capture is not the selected source. The prototype still joins
