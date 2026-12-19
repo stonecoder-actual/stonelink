@@ -2,9 +2,12 @@
 
 ## Fixed direction
 
-One Heltec HT-HC33 V2 with microSD per node. Wi-Fi HaLow carries all current
-wireless traffic through an existing access point. Bluetooth is a future option.
-No LoRa, separate radio bridge or retired ESP32-S3 board target is planned.
+Replace the SPYPOINT Cell-Link using one configurable Heltec HT-HC33 V2 product
+with camera, repeater and home roles. HaLow connects nodes across multiple hops;
+the home node provides ordinary Wi-Fi browser access in hotspot and household-router
+modes, and automatically retains image copies on its own SD. Bluetooth is a future
+option. No cellular, LoRa or retired board target is planned.
+The [confirmed product requirements](docs/PRODUCT.md) govern this roadmap.
 
 ## Current baseline
 
@@ -13,8 +16,10 @@ No LoRa, separate radio bridge or retired ESP32-S3 board target is planned.
   filename-digest verification, host tests and reviewed hardware references.
 - Not yet established: a verified Heltec firmware build and physical SD/HaLow
   bench results. Host tests do not substitute for these.
-- Not integrated: USB collection, onboard-camera capture, receive-first archive
-  processing, HD requests, unattended scheduling or source cleanup.
+- Not integrated: USB collection, mesh roles, home Wi-Fi/web gallery, durable
+  archive processing, unattended scheduling or verified source cleanup.
+- Onboard-camera capture is not the selected source. The prototype still joins
+  an external HaLow AP; that is a bench setup, not the final network architecture.
 
 ## 1. Reproducible Heltec bring-up
 
@@ -23,7 +28,17 @@ Record board/radio revision, band, flash and PSRAM detection, selected BCF libra
 SD mount and HaLow association. Resolve the flash-capacity discrepancy before
 changing partitions. Exit: one node boots and serves a known test card.
 
-## 2. Reliable media delivery
+## 2. Prove the network architecture
+
+Bring up home and camera mesh roles, then force traffic through a repeater by
+removing the direct path. Extend to multiple repeaters and verify routes, node
+identity, reconnects and continued operation after loss/replacement of a relay.
+Demonstrate concurrent ordinary Wi-Fi browser access on home and HaLow forwarding.
+Validate both home hotspot and household-router access modes; define mode
+selection/fallback. Automatic durable home replication is required. Exit: a browser at home reaches
+a camera node through actual intermediate hops with documented recovery.
+
+## 3. Reliable media delivery
 
 Transfer a real JPEG and large MP4 to a computer and compare lengths and hashes.
 Exercise wrong credentials, malformed requests, SD errors, stalled clients,
@@ -31,34 +46,48 @@ AP loss, interruption and reboot. Improve diagnostics/recovery from the results.
 Decide when byte-range resume, richer manifests and automated pulls are needed.
 Exit: repeatable transfers and documented recovery on actual hardware.
 
-## 3. Confirm the acquisition path
+## 4. USB adapter acquisition
 
-The SPYPOINT USB collector remains a candidate source workflow; onboard-camera
-capture is a separate option. Confirm the intended source with the user before
-implementing acquisition. For USB resolve GPIO19/20 circuits, camera isolation,
-controlled VBUS and a safe enable pin. GPIO1 is not proven free.
-Exit: safely retrieve one newly created file onto the Heltec SD.
+The source is the trail camera through the SPYPOINT SD-to-Micro-USB adapter.
+Resolve GPIO19/20 circuits, controlled VBUS, camera isolation and a safe enable
+pin; GPIO1 is not proven free. Port USB-host acquisition and demonstrate retrieval
+of a newly captured image, first read-only. Exit: repeatable safe acquisition on
+Heltec while the adapter remains installed in the camera.
 
-## 4. Integrate durable collection
+## 5. Durable collection and verified source removal
 
 Port useful receive-first behavior from the archive: durable inbox/receipts,
 source release before local processing, readback verification, metadata,
-deduplication, naming and restart recovery. Keep source access read-only.
+deduplication, naming and restart recovery. Begin with source read-only, then
+implement scoped source cleanup after durable local verification and commit.
+Resolve exclusive ownership and reused source filenames before permitting writes.
 Coordinate serving and collection to prevent renames or writes during downloads.
-Exit: interrupted collection recovers without publishing incomplete assets or
-changing source media.
+Exit: repeated periodic copy/verify/remove cycles recover from interruption
+without deleting an unarchived or newer source image. Local collection continues
+through mesh outages; a full destination leaves source images intact.
 
-## 5. Autonomous operation and field validation
+## 6. Home gallery and image actions
 
-Agree collection cadence and computer destination, then add bounded retries,
-scheduled pulls, health reporting and storage-capacity behavior. Test repeated
+Provide a unified camera-node gallery at home with node reachability, previews,
+download/copy and browser share/export. Add authenticated deliberate deletion,
+with stable asset identities and defined replica/offline semantics. Implement
+automatic full-image replication to home SD, with verified publication, retry,
+deduplication and visible storage/backlog status. An unreachable node must not
+produce a false remote-action success. Exit: users can browse retained images
+while camera nodes are offline and manage images from multiple nodes through
+either home Wi-Fi access mode. Home sync does not implicitly delete camera copies.
+
+## 7. Autonomous operation and field validation
+
+Agree collection cadence and retention, then add bounded retries, health reporting
+and storage-capacity behavior. Test repeated
 captures, outages, restarts, low space and real power consumption before
 unattended deployment. HD requests and delivery acknowledgment need an explicit
 protocol before connecting historical queue semantics.
 
 ## Deferred decisions
 
-Bluetooth, a richer browser, fleet management and source deletion are outside
-the next milestone. Deletion needs a separate ownership, durability and
-acknowledgment design. Old four-times-daily, LoRa-preview and separate Wi-Fi
-original-delivery plans are historical, not current requirements.
+Bluetooth, internet/cloud sharing and fleet administration remain future options.
+The home webpage and safe source removal are required product capabilities.
+Cadence, video policy, storage retention and user-delete scope remain open.
+Old LoRa-preview and separate field Wi-Fi-original delivery plans are historical.

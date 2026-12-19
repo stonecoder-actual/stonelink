@@ -81,5 +81,17 @@ All links below use the project's reviewed SDK commit, not mutable `main`:
 4. Run the existing node bench checks: credentials, file sizes/hashes, interrupted transfer, restart, and unchanged SD contents. Measure throughput on the actual AP path.
 5. Validate native USB wiring, isolation and external power switching separately before porting the legacy collector. Current firmware serves existing files; collection is unfinished.
 
+## Product direction update
+
+The confirmed [product requirements](../PRODUCT.md) select SPYPOINT USB
+acquisition and configurable camera/repeater/home roles. Mesh and home-node
+ordinary Wi-Fi access are now required; the station-only sketch remains a bench
+prototype. The [SDK overview](https://github.com/HelTecAutomation/ESP_HaLow)
+documents 802.11s gateway/point modes and Wi-Fi/mesh examples. That is vendor
+capability evidence, not a verified StoneLink multi-hop implementation. Verify
+actual peer limits in the pinned implementation and test concurrent radio modes,
+routing recovery and multiple hops; do not treat a peer limit as a whole-mesh
+node or hop guarantee.
+
 Research closed the missing-document access gap. It did not resolve these physical
 board questions; do not mark them complete based on general vendor documents.

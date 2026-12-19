@@ -1,9 +1,16 @@
 # StoneLink
 
-Each node is one Heltec HT-HC33 V2 with its own microSD card. Wi-Fi HaLow
-(802.11ah) is the only network transport. Nodes join an existing HaLow access
-point. A computer on its routed or bridged LAN can browse, download or pull
-media from each node. No second ESP32 or serial bridge is required.
+StoneLink replaces the SPYPOINT Cell-Link's cellular path with a HaLow mesh.
+The same Heltec HT-HC33 V2 hardware can be configured as a camera node, repeater
+or home node. Camera nodes periodically copy images from the SPYPOINT
+SD-to-Micro-USB adapter to local microSD, verify them and safely remove the source
+images. Repeaters extend the network; the home node provides ordinary Wi-Fi
+access through its own hotspot or household Wi-Fi to a webpage for browsing,
+downloading, sharing and deleting images. Home automatically retains image
+copies on its own SD so already-synced images remain available offline.
+These are product requirements, not implemented prototype capabilities.
+
+See [confirmed requirements and open decisions](docs/PRODUCT.md).
 
 **Bench prototype.** The default PlatformIO target is now `hc33_v2`.
 [Setup, sources and bench checks](docs/hc33/README.md) cover the required
@@ -17,8 +24,9 @@ official hardware documents, source URLs and integrity records.
 track revision differences, BCF choices, pin conflicts and flash-size discrepancies.
 
 The **Heltec HT-HC33 V2 is the only supported board**. All current wireless
-traffic uses HaLow. Bluetooth may be considered later; LoRa and ordinary Wi-Fi
-transport are outside the project direction. `main` is the canonical branch.
+inter-node traffic uses HaLow; the home node uses ordinary Wi-Fi for user access.
+Bluetooth may be considered later. LoRa and cellular are outside the project
+direction. `main` is the canonical branch.
 
 ## Project map
 

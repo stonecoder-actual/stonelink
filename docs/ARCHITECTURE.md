@@ -1,4 +1,31 @@
-# Current architecture
+# Architecture: product target and prototype
+
+## Product target
+
+```text
+Trail camera -> SPYPOINT SD/Micro-USB adapter -> Heltec camera node -> local SD
+                                                      |
+                                                 HaLow mesh
+                                              repeater(s), as needed
+                                                      |
+                                          Heltec home node -> local SD copies
+                                                      |
+                                               ordinary Wi-Fi
+                                                      |
+                                          phone/computer browser
+                                     browse, copy, share and delete
+```
+
+All three roles use the same board. Multiple camera nodes and multiple repeater
+hops are required. Local collection must survive mesh/home outages. Home must
+automatically retain verified full-image copies on its own SD for offline browsing.
+Its user access supports both a local Wi-Fi hotspot and joining household Wi-Fi;
+simultaneous AP+STA operation is not yet specified. These are target capabilities,
+not implemented sync or network modes in the current sketch.
+See [product requirements](PRODUCT.md) for verified source removal and browser
+deletion semantics. The following section describes only the existing code.
+
+## Implemented prototype
 
 ```text
 Heltec HT-HC33 V2
@@ -26,10 +53,11 @@ writes a temporary file, checks length and any filename SHA-256, then publishes
 without overwriting conflicts. It is an additive pull: no deletion propagation,
 transfer resume or scheduler.
 
-The node does not use native USB host, its onboard camera, Bluetooth or ordinary
+The prototype does not use native USB host, its onboard camera, Bluetooth or ordinary
 Wi-Fi networking. A computer may connect to the upstream AP LAN through Ethernet
 or Wi-Fi without changing the node's HaLow-only transport.
 
-Future ingestion must coordinate SD reads, writes and renames. Historical storage
+The target adds mesh roles and home-node Wi-Fi user access. Future ingestion
+must coordinate SD reads, writes, renames and verified cleanup. Historical storage
 locking and receive-first processing are references, not active services.
 See [roadmap](../ROADMAP.md) and [archive](../archive/README.md).

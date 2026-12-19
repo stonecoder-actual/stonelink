@@ -1,5 +1,9 @@
 # HT-HC33 V2 node reference
 
+This is the existing station-only prototype's bench guide. The product target
+is [camera/repeater/home roles](../PRODUCT.md), with a HaLow mesh and ordinary
+Wi-Fi user access at home. Those roles and source cleanup are not implemented yet.
+
 See the [reference library](../../references/README.md) for local hardware
 documents and byte identities, and the [2026-12-19 research review](REFERENCE_REVIEW.md)
 for SDK findings, BCF formats and unresolved revision differences. The SDK's

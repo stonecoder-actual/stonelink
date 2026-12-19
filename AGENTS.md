@@ -1,9 +1,16 @@
 # StoneLink direction
 
-- Only supported board: Heltec HT-HC33 V2. Only current wireless transport:
-  Wi-Fi HaLow (802.11ah). Bluetooth is a future option, not a current task.
-  Do not introduce LoRa or ordinary 2.4 GHz Wi-Fi transport.
-- Read README.md, ROADMAP.md and docs/hc33/README.md first. Active firmware is
+- Only supported board: Heltec HT-HC33 V2. HaLow is the inter-node transport.
+  Ordinary Wi-Fi at the home node provides browser access. Bluetooth is a future
+  option. Do not introduce LoRa or cellular transport.
+- Product: Cell-Link replacement with configurable camera, repeater and home
+  roles. The camera source is the SPYPOINT SD-to-Micro-USB adapter, not the
+  Heltec onboard camera. Copy, verify durably, then safely remove source images.
+  Home supports hotspot and household-Wi-Fi access and automatically retains
+  full image copies on its own SD for browsing when camera nodes are offline.
+  Source deletion is required but must not bypass the current write barrier
+  before scoped identity/ownership and crash-recovery behavior is implemented.
+- Read docs/PRODUCT.md, README.md, ROADMAP.md and docs/hc33/README.md first. Active firmware is
   nodes/StoneLink, configured only by platformio.ini. Main is canonical.
 - archive/ is historical porting material, outside active build and root tests.
   Read it only for explicit porting/history work. Its pins, commands, flash
