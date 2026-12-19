@@ -33,6 +33,9 @@
 #include "driver/gpio.h"
 #include "power_cycle.h"
 #include "media_io.h"
+#include "storage_access.h"
+#include "media_web.h"
+#include "lora_radio.h"
 
 // Fail closed: only the mounted local SD's registered drive may write.
 // USB and unknown drives remain protected, regardless of mount order.
@@ -380,10 +383,13 @@ static void soak_command(const char *arg) {
 static void command(char *line) {
     char *arg=strchr(line,' '); if(arg) { *arg++=0; while(*arg==' ')arg++; }
     bool soak_control=!strcasecmp(line,"SOAK") && (!arg || !*arg || !strcasecmp(arg,"STATUS") || !strcasecmp(arg,"OFF"));
-    if(power_cycle_busy() && strcasecmp(line,"POWER") && strcasecmp(line,"STATUS") && strcasecmp(line,"HELP") && !soak_control) {
+    bool radio_control=!strcasecmp(line,"LORA") && (!arg || !*arg || !strcasecmp(arg,"STATUS") || !strcasecmp(arg,"OFF"));
+    if(power_cycle_busy() && strcasecmp(line,"POWER") && strcasecmp(line,"STATUS") && strcasecmp(line,"HELP") && !soak_control && !radio_control) {
         LOG("Power workflow active; use POWER STATUS, POWER OFF/ON, POWER CANCEL or SOAK OFF"); return;
     }
-    if (!strcasecmp(line,"HELP")) LOG("HELP | STATUS | DEVICE | COPYMODE [FAST|VERIFY|STATUS] | PROCESS | META /usb/path | HD [SHOW filename_or_capture_id|LIST|NEXT|REQUEST filename_or_capture_id|CANCEL request_id|RETRY request_id] | POWER [STATUS|MODE MANUAL|MODE GPIO|OFF|ON|CANCEL] | COLLECT [PLAN|COPY] | SCAN | READ /usb/path | RESET | REINIT | RETRY | WATCH [ON|OFF] | PLAN [RESET] | SCHEDULE [ON|OFF|NOW|STATUS|EVERY seconds] | SDMOUNT | SDSTATUS | SDSCAN | COPY /usb/file | COPYALL | SOAK [ON|COPY|OFF|STATUS|NOW|EVERY seconds]");
+    if (!strcasecmp(line,"HELP")) LOG("HELP | STATUS | WIFI [ON|OFF|STATUS] | LORA [INIT|RX|BENCH bytes|OFF|STATUS] | DEVICE | COPYMODE [FAST|VERIFY|STATUS] | PROCESS | META /usb/path | HD [SHOW filename_or_capture_id|LIST|NEXT|REQUEST filename_or_capture_id|CANCEL request_id|RETRY request_id] | POWER [STATUS|MODE MANUAL|MODE GPIO|OFF|ON|CANCEL] | COLLECT [PLAN|COPY] | SCAN | READ /usb/path | RESET | REINIT | RETRY | WATCH [ON|OFF] | PLAN [RESET] | SCHEDULE [ON|OFF|NOW|STATUS|EVERY seconds] | SDMOUNT | SDSTATUS | SDSCAN | COPY /usb/file | COPYALL | SOAK [ON|COPY|OFF|STATUS|NOW|EVERY seconds]");
+    else if(!strcasecmp(line,"WIFI")) media_web_command(arg);
+    else if(!strcasecmp(line,"LORA")) lora_radio_command(arg);
     else if(!strcasecmp(line,"COPYMODE")) local_storage_copy_mode(arg);
     else if(!strcasecmp(line,"PROCESS")) {
         watch=false; power_managed=true; usb_retry_paused=true;
@@ -463,7 +469,8 @@ void app_main(void) {
     int input_flags = fcntl(STDIN_FILENO, F_GETFL);
     if (input_flags >= 0) fcntl(STDIN_FILENO, F_SETFL, input_flags | O_NONBLOCK);
     LOG("StoneLink USB diagnostics; timestamps are boot milliseconds; external supply power workflow available");
-    LOG("BOOT version=0.8.0 reset_reason=%d",esp_reset_reason());
+    LOG("BOOT version=0.9.1 reset_reason=%d",esp_reset_reason());
+    if(!storage_access_init()) { ESP_LOGE(TAG,"Cannot allocate storage gate"); return; }
     local_storage_identity();
     local_storage_copy_mode("STATUS");
     power_cycle_init(power_drive,power_notice);
@@ -486,6 +493,9 @@ void app_main(void) {
     }
     char line[512]; size_t used=0; bool overflow=false; int64_t last=0;
     for (;;) {
+        // HTTP uses this same gate with a nonblocking take. Never serve a file
+        // concurrently with a main-task mount, rename, receipt or archive write.
+        if(!storage_access_take(portMAX_DELAY)) return;
         esp_err_t e=usb_host_client_handle_events(observer,0); if(e!=ESP_ERR_TIMEOUT) check(e,"observer events");
         msc_host_event_t ev;
         while(xQueueReceive(events,&ev,0)==pdTRUE) {
@@ -525,6 +535,8 @@ void app_main(void) {
             }
             last=now;
         }
+        storage_access_collection_active(job!=JOB_NONE || power_cycle_busy());
+        storage_access_give();
         vTaskDelay(pdMS_TO_TICKS(20));
     }
 }

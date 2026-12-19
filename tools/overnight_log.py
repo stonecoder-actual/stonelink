@@ -16,6 +16,11 @@ import time
 
 
 def classify(line):
+    for text, kind in (("LORA BENCH TX result=", "lora_tx"),
+                       ("LORA BENCH RX result=", "lora_rx"),
+                       ("WEB TRANSFER result=", "web_transfer")):
+        if text in line:
+            return kind + ("_success" if "result=SUCCESS" in line else "_failed")
     if "stonelink: BOOT " in line:
         return "boot"
     if "SOAK CYCLE end=" in line:
@@ -95,7 +100,9 @@ def main():
                         "collect_success", "collect_failed", "power_action", "power_status",
                         "device_identity", "capture_metadata", "catalog_verified",
                         "capture_group", "hd_queued", "hd_ready", "hd_blocked", "hd_queue",
-                        "receive_inventory", "receive_complete", "receive_failed", "process_complete"):
+                        "receive_inventory", "receive_complete", "receive_failed", "process_complete",
+                        "lora_tx_success", "lora_tx_failed", "lora_rx_success", "lora_rx_failed",
+                        "web_transfer_success", "web_transfer_failed"):
                 latest[kind] = line
             stamp = timestamp()
             events.write(json.dumps({"utc": stamp, "kind": kind, "text": line})+"\n")

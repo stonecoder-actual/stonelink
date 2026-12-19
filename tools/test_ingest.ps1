@@ -25,6 +25,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'CRC/yield test failed' }
     & $taskCompiler -Isrc -run tests/power_cycle_test.c
     if ($LASTEXITCODE -ne 0) { throw 'Power policy test failed' }
+    & $taskCompiler -Itests/host_stubs -Isrc -run tests/media_access_test.c
+    if ($LASTEXITCODE -ne 0) { throw 'Archive web selector/range test failed' }
+    & $taskCompiler -Isrc -run tests/radio_bench_test.c
+    if ($LASTEXITCODE -ne 0) { throw 'Radio benchmark protocol test failed' }
 } finally {
     Pop-Location
 }

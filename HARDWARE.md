@@ -1,5 +1,15 @@
 # Hardware
 
+## Core1262-HF radio bench (0.9.1)
+
+The user identified Amazon ASIN B0GX7B9K8L as the Waveshare Core1262-HF SPI
+module. Two ESP32-S3 boards are available. See RADIO_WEB_TEST.md for the current
+proposed opposite-header mapping (CS41, MOSI1, CLK42, MISO2, BUSY47, RESET48;
+TXEN17/RXEN18; DIO1 unused), external TXEN/RXEN control, TCXO reference, 3.3 V
+supply and antenna requirements. Wiring and physical radio operation are not yet
+validated. No GPIO is reserved/driven for LoRa until explicit LORA INIT. Wi-Fi
+needs no additional radio hardware and is explicitly enabled with WIFI ON.
+
 ## Initial bench setup
 
 Keep the adapter outside the camera. Leave the ESP32 native USB-C disconnected. Power/program the ESP32 through its USB-to-UART connector.

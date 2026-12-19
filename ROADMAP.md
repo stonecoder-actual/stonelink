@@ -1,5 +1,16 @@
 # Roadmap
 
+## Current development: firmware 0.9.0
+
+Added opt-in WPA2 local Wi-Fi media browsing/downloads/HTTP timing, a shared
+storage gate, and a pinned Semtech SX126x driver with Core1262-HF SPI/RF-switch
+support. A separate radio worker benchmarks checksum-verified synthetic payloads
+with ACK/retry/duplicate handling and elapsed-time/goodput logs. Physical Wi-Fi,
+module initialization, bidirectional RF operation and range/power tests remain
+pending. See RADIO_WEB_TEST.md. Next milestones: measured baseline on two boards,
+durable media transfer into the receiver archive, previews explicitly linked to
+originals, resumable delivery, then reuse the application layer with HaLow.
+
 ## Current: firmware 0.7.0
 
 Camera-independent timestamp/type groups and relative-size filename flags now

@@ -17,6 +17,11 @@ spec.loader.exec_module(logger)
 class LogEvents(unittest.TestCase):
     def test_events(self):
         cases = {
+            "I (1) lora_radio: LORA BENCH TX result=SUCCESS bytes=10000 retries=2": "lora_tx_success",
+            "I (1) lora_radio: LORA BENCH TX result=FAILED bytes=8000/10000": "lora_tx_failed",
+            "I (1) lora_radio: LORA BENCH RX result=SUCCESS bytes=10000": "lora_rx_success",
+            "I (1) media_web: WEB TRANSFER result=SUCCESS bytes=50000": "web_transfer_success",
+            "I (1) media_web: WEB TRANSFER result=FAILED bytes=4096": "web_transfer_failed",
             "I (1) stonelink: BOOT version=0.4.0 reset_reason=1": "boot",
             "I (1) stonelink: SOAK CYCLE end=1 result=SUCCESS": "cycle_success",
             "I (1) stonelink: SOAK CYCLE end=2 result=FAILED": "cycle_failed",

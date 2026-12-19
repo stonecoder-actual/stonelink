@@ -1,5 +1,15 @@
 # StoneLink media collector
 
+Firmware **0.9.1** uses the revised opposite-header radio wiring documented in
+RADIO_WEB_TEST.md. Upload this version before using that pin table. Firmware
+0.9.0 added an opt-in local Wi-Fi media page (`WIFI ON`) and
+Core1262-HF/SX1262 over-the-air checksum benchmarks (`LORA INIT`, `LORA RX`,
+`LORA BENCH bytes`). See [RADIO_WEB_TEST.md](RADIO_WEB_TEST.md) for wiring and
+the two-board test. Radio benchmarks use synthetic payloads and do not yet
+transfer or store camera media; the web page serves existing local archives.
+Firmware build and host tests do not replace the pending physical radio/web test.
+Wi-Fi/radio operation defaults OFF after reboot. Source protection is retained.
+
 Firmware 0.8.0 receives new media into a durable local inbox, releases USB and
 finishes the external OFF workflow, then verifies and organizes it on the ESP SD.
 Default FAST mode skips indexed files by source path, size and modification time;
@@ -33,7 +43,7 @@ $pio = 'C:\Users\Sam\.platformio\penv\Scripts\platformio.exe'
 
 Close Serial Monitor before upload. COM6 was identified as CH343 VID:PID 1A86:55D3, serial 5CCC047926; confirm if Windows changes the port. Upload is a separate user action.
 
-Pinned dependencies: Espressif32 6.10.0, ESP-IDF 5.4.0 (3.50400.0), usb_host_msc 1.1.4 and dependencies.lock. Physical flash configured for 16 MB; default application partition is 1 MiB. PSRAM remains unused.
+Pinned dependencies: Espressif32 6.10.0, ESP-IDF 5.4.0 (3.50400.0), usb_host_msc 1.1.4 and dependencies.lock. Semtech's SX126x driver is vendored at the commit in components/sx126x/UPSTREAM. Physical flash configured for 16 MB; partitions.csv reserves a 3 MiB application partition for Wi-Fi/radio code, with the existing NVS/PHY offsets retained. Use a normal full PlatformIO upload to install the partition table as well as the app. PSRAM remains unused.
 
 ## Local microSD first test
 
