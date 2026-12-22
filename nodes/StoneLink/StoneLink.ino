@@ -1,4 +1,7 @@
 #include <HaLow.h>
+#ifdef SL_BENCH_GATEWAY
+#include "bench_gateway.h"
+#else
 #include <HalowServer.h>
 #include <halow_SD.h>
 #ifndef SL_ROOT
@@ -60,7 +63,8 @@ static void serve(HalowClient &peer) {
             else snprintf(line,sizeof(line),"%s\n",file);
             return sendText(peer,line);
         };
-        if (listMedia(SL_ROOT,"/media",0,emit) && listMedia(SL_ROOT,"/stonelink",2,emit))
+        if (listMedia(SL_ROOT,"",0,emit) && listMedia(SL_ROOT,"/media",0,emit) &&
+            listMedia(SL_ROOT,"/stonelink",2,emit))
             sendText(peer,html?"<p>End of list</p>":"END\n");
         return;
     }
@@ -124,3 +128,4 @@ void loop() {
     if (peer) { serve(peer); peer.stop(); }
     delay(10);
 }
+#endif

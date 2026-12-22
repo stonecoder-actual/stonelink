@@ -1,7 +1,11 @@
 # HT-HC33 V2 node reference
 
 See [first bench session](BENCH_LOG.md) for the verified build, USB driver and
-physical flash identification. SD and HaLow operation still require live tests.
+physical flash identification. SD mounting has passed; image delivery and radio
+recovery still require live tests.
+
+With no separate HaLow AP, use the [two-board bench gateway guide](GATEWAY_BENCH.md).
+It adds an AP/station test on the same hardware; it does not implement mesh or home retention.
 
 This is the existing station-only prototype's bench guide. The product target
 is [camera/repeater/home roles](../PRODUCT.md), with a HaLow mesh and ordinary
@@ -76,9 +80,13 @@ python -c "import base64,secrets; p=secrets.token_urlsafe(24); print('Password',
 
 Put the printed SL_BASIC value in the corresponding quoted macro **before**
 building with `pio run -e hc33_v2`. In VS Code, rebuild the PlatformIO IntelliSense index to regenerate machine-local settings. The file and firmware contain recoverable secrets. Keep both private.
-Check the verbose link command for `bcf_HC01_V2_L` and the 8 MB partition
-layout before uploading. Build, upload, runtime PSRAM and no-card startup are
-verified on the first board; SD and HaLow operation remain unverified (see bench log).
+Check the verbose link command for `bcf_HC01_V2_L` and use the HC33-specific
+8 MB partition layout before uploading, including `key_data`; generic
+`default_8MB.csv` causes repeated activation prompts. See [activation diagnosis](ACTIVATION.md).
+Build, upload, runtime PSRAM, SD mount, two-board HaLow access and a user-confirmed
+browser download have passed. Automatic activation and reconnection passed a full
+power cycle after the partition correction. Multi-hop and field reliability are
+not yet validated (see bench log).
 Do not erase factory data. Use the vendor IDE if the experimental PlatformIO
 package integration fails.
 
@@ -99,7 +107,7 @@ package integration fails.
    Use a different folder and DHCP reservation per node. Rerun to retry.
    Only one connection is serviced at a time.
 
-The manifest lists flat `/media/` files and existing
+The manifest lists JPEG/MP4 files directly in the SD root, flat `/media/` files and existing
 `/stonelink/ESP-<12 hex>/captures/<64 hex>/` files. Use ASCII letters, digits,
 underscores, periods and hyphens in filenames. Hidden files, queue records,
 staging files and non-JPEG/MP4 paths are excluded. The sync tool verifies

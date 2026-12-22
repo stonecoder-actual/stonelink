@@ -28,6 +28,8 @@ int main() {
     fs::create_directories("sd/media");
     fs::create_directories("sd/media/folder.jpg");
     std::ofstream("sd/media/photo.jpg")<<"binary";
+    std::ofstream("sd/root.jpg")<<"root-image";
+    std::ofstream("sd/.private.jpg")<<"hidden";
     std::ofstream("sd/media/.hidden.jpg")<<"secret";
     std::ofstream("sd/media/log.txt")<<"private";
     std::ofstream(SL_ROOT+dir+"/clip.mp4")<<"movie";
@@ -35,8 +37,11 @@ int main() {
     assert(get("/media/../photo.jpg").find("404")!=std::string::npos);
     assert(get("/media/%2e%2e.jpg").find("404")!=std::string::npos);
     assert(get("/media/photo.jpg").find("Content-Length: 6\r\n\r\nbinary")!=std::string::npos);
+    assert(get("/root.jpg").find("Content-Length: 10\r\n\r\nroot-image")!=std::string::npos);
+    assert(get("/../root.jpg").find("404")!=std::string::npos);
+    assert(get("/.private.jpg").find("404")!=std::string::npos);
     assert(get(dir+"/clip.mp4").find("\r\n\r\nmovie")!=std::string::npos);
-    assert(get("/manifest").find("\r\n\r\n/media/photo.jpg\n"+dir+"/clip.mp4\nEND\n")!=std::string::npos);
+    assert(get("/manifest").find("\r\n\r\n/root.jpg\n/media/photo.jpg\n"+dir+"/clip.mp4\nEND\n")!=std::string::npos);
     assert(get("/").find("download href=")!=std::string::npos);
     assert(!chdir("/tmp"));
     fs::remove_all(root);

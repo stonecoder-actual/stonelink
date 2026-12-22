@@ -1,0 +1,13 @@
+# Heltec HT-HC33 vendor layout, matching both original board flash backups.
+# Source: ESP_HaLow a4b05cecba9dd213b7e291914a030614b03e52ba
+# variants/HT-HC33/partitions.csv. Preserve key_data and user_data on upgrades.
+# Name, Type, SubType, Offset, Size, Flags
+nvs, data, nvs, 0x9000, 0x5000,
+otadata, data, ota, 0xe000, 0x2000,
+app0, app, ota_0, 0x10000, 0x380000,
+app1, app, ota_1, 0x390000, 0x380000,
+spiffs, data, spiffs, 0x710000, 0x0a0000,
+fr, data, spiffs, 0x7b0000, 0x20000,
+key_data, 0x40, 0x00, 0x7d0000, 0x2000,
+user_data, 0x41, 0x01, 0x7d2000, 0x1e000,
+coredump, data, coredump, 0x7f0000, 0x10000,

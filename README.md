@@ -33,7 +33,7 @@ direction. `main` is the canonical branch.
 | Location | Purpose |
 | --- | --- |
 | `nodes/StoneLink/` | Active sketch, media paths, board pins and configuration template |
-| `platformio.ini` | Sole supported environment: `hc33_v2` |
+| `platformio.ini` | Heltec environments: media node `hc33_v2` and two-board bench gateway `hc33_bench_gateway` |
 | `tools/halow_sync.py` | Computer-side media pulls (Python 3.11+) |
 | `tests/` | Active media server and sync tests |
 | `docs/` | Current guides and reviewed vendor wiki snapshot |

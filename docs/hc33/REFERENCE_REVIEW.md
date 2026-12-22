@@ -83,6 +83,16 @@ All links below use the project's reviewed SDK commit, not mutable `main`:
 
 ## Product direction update
 
+### Factory partition discovery
+
+The later [activation diagnosis](ACTIVATION.md) supersedes using the generic
+`default_8MB.csv` as the HC33 partition layout. The pinned SDK's
+`variants/HT-HC33/partitions.csv` contains factory license/user regions absent
+from the generic table. Both boards' original backups match that variant table.
+The tracked `partitions/hc33.csv` must be preserved for future builds/uploads.
+Both bench boards physically report 16 MB flash; the vendor partition layout
+uses its first 8 MB. Cold-start activation now passes with this mapping.
+
 The confirmed [product requirements](../PRODUCT.md) select SPYPOINT USB
 acquisition and configurable camera/repeater/home roles. Mesh and home-node
 ordinary Wi-Fi access are now required; the station-only sketch remains a bench

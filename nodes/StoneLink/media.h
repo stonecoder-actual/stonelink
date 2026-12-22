@@ -6,7 +6,7 @@
 #include <dirent.h>
 #include <sys/stat.h>
 
-// Only flat /media and StoneLink's <device>/captures/<id>/<asset> layout.
+// Flat SD root, flat /media and StoneLink's <device>/captures/<id>/<asset> layout.
 inline bool component(const char *s, size_t n) {
     return n && n <= 159 && *s!='.' &&
         strspn(s,"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.")==n;
@@ -20,6 +20,7 @@ inline bool mediaPath(const char *path) {
         if (strspn(path,"0123456789abcdef")!=64 || path[64]!='/') return false;
         path+=65;
     } else if (!strncmp(path,"/media/",7)) path+=7;
+    else if (*path=='/') path++;
     else return false;
     const char *ext=strrchr(path,'.');
     return component(path,strlen(path)) && ext &&

@@ -10,7 +10,7 @@ import re
 import tempfile
 
 MEDIA = re.compile(
-    r"/(?:media|stonelink/ESP-[A-Fa-f0-9]{12}/captures/[a-f0-9]{64})/"
+    r"/(?:(?:media|stonelink/ESP-[A-Fa-f0-9]{12}/captures/[a-f0-9]{64})/)?"
     r"[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,158}\.(?i:jpg|jpeg|mp4)"
 )
 

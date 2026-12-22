@@ -45,11 +45,14 @@ class SyncTest(unittest.TestCase):
                 del node.files[path]
                 pull()
                 self.assertEqual((root/path[1:]).read_bytes(), data)
-                for bad in [b"/media/../x.jpg\nEND\n", b"/media/x.jpg\n", b"/media/short.jpg\nEND\n"]:
+                for bad in [b"/media/../x.jpg\nEND\n", b"/../x.jpg\nEND\n", b"/.private.jpg\nEND\n", b"/media/x.jpg\n", b"/media/short.jpg\nEND\n"]:
                     node.files = {"/manifest": bad, "/media/short.jpg": b"short"}
                     with self.assertRaises(ValueError):
                         pull()
                 self.assertEqual([p for p in root.rglob("*") if p.is_file()], [root/path[1:]])
+                node.files = {"/manifest": b"/root.jpg\nEND\n", "/root.jpg": b"root-image"}
+                pull()
+                self.assertEqual((root/"root.jpg").read_bytes(), b"root-image")
             finally:
                 node.shutdown()
                 thread.join()

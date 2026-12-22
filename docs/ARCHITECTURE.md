@@ -43,7 +43,7 @@ associates with a configured HaLow AP, and serves one client at a time on TCP 80
 media paths return contents and Content-Length. Credentials come from private
 `config.h`. HTTP Basic requires an isolated trusted LAN.
 
-Exposed layouts are flat `/media/` and
+Exposed layouts are flat SD root, flat `/media/` and
 `/stonelink/ESP-<12 hex>/captures/<64 hex>/<asset>`. Only nonempty JPEG/MP4 files
 with restricted ASCII names are exposed. Stages and private records are excluded.
 No collection task currently writes these archives.

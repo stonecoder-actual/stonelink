@@ -9,7 +9,10 @@ python tools/verify_references.py
 
 The Python suite exercises loopback HTTP pulls, credentials, digest validation,
 repeat pulls, malformed manifests, incomplete transfers and temporary cleanup.
+It also covers root-level SD image pulls and rejects hidden/traversal root paths.
 The reference verifier checks stored document identities offline.
+The partition test protects the HC33 factory license/user regions, app-slot
+boundaries and upload limit against a generic-board layout regression.
 
 With a POSIX C++17 compiler (for example Linux or WSL):
 

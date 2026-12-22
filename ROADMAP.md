@@ -16,11 +16,14 @@ The [confirmed product requirements](docs/PRODUCT.md) govern this roadmap.
   filename-digest verification, host tests and reviewed hardware references.
 - Firmware build now passes; read-only chip identification detects 16 MB flash
   and 8 MB embedded PSRAM on the first board. See the
-  [bench log](docs/hc33/BENCH_LOG.md). Physical SD/HaLow operation remains unverified.
+  [bench log](docs/hc33/BENCH_LOG.md). SD mount, two-board HaLow association,
+  DHCP and an authenticated `/test.jpg` manifest have passed. The user confirmed
+  browser download through the gateway Wi-Fi. Independent digest comparison,
+  multi-hop mesh and recovery remain unverified.
 - Not integrated: USB collection, mesh roles, home Wi-Fi/web gallery, durable
   archive processing, unattended scheduling or verified source cleanup.
-- Onboard-camera capture is not the selected source. The prototype still joins
-  an external HaLow AP; that is a bench setup, not the final network architecture.
+- Onboard-camera capture is not the selected source. The media prototype joins
+  the second Heltec's bench HaLow AP; production mesh is not implemented yet.
 
 ## 1. Reproducible Heltec bring-up
 
